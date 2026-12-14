@@ -1,64 +1,103 @@
 
-// =====================================
-// RINO EYES - JAVASCRIPT
-// =====================================
+document.addEventListener("DOMContentLoaded", () => {
+  // MENU MOBILE
+  const menuToggle = document.getElementById("menuToggle");
+  const navigation = document.getElementById("navigation");
 
-// MENU MOBILE
+  if (menuToggle && navigation) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("active");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
 
-const menuToggle = document.getElementById("menuToggle");
-const navigation = document.getElementById("navigation");
-
-menuToggle.addEventListener("click", () => {
-  navigation.classList.toggle("active");
-
-  const isOpen = navigation.classList.contains("active");
-
-  menuToggle.textContent = isOpen ? "✕" : "☰";
-  menuToggle.setAttribute("aria-expanded", isOpen);
-});
-
-// FERMER LE MENU APRÈS UN CLIC
-
-const navigationLinks = navigation.querySelectorAll("a");
-
-navigationLinks.forEach(link => {
-  link.addEventListener("click", () => {
-    navigation.classList.remove("active");
-    menuToggle.textContent = "☰";
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
-});
-
-// ANNÉE AUTOMATIQUE
-
-const yearElement = document.getElementById("year");
-
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
-}
-
-// ANIMATION DES SECTIONS
-
-const sections = document.querySelectorAll(".section");
-
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
+    navigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
       });
-    },
-    { threshold: 0.1 }
-  );
+    });
+  }
 
-  sections.forEach(section => {
-    observer.observe(section);
+  // ANNÉE AUTOMATIQUE
+  const yearElement = document.getElementById("year");
+
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
+
+  // FILTRES DU PORTFOLIO
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const galleryItems = document.querySelectorAll(".gallery-item");
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+
+      filterButtons.forEach((item) => {
+        item.classList.remove("active");
+        item.setAttribute("aria-pressed", "false");
+      });
+
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+
+      galleryItems.forEach((item) => {
+        const category = item.dataset.category;
+        const shouldShow = filter === "all" || category === filter;
+
+        item.classList.toggle("hidden", !shouldShow);
+      });
+    });
   });
-}
 
-// CONFIRMATION DANS LA CONSOLE
+  // GALERIE PHOTO / LIGHTBOX
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = document.getElementById("lightboxImage");
+  const lightboxClose = document.getElementById("lightboxClose");
 
-console.log("RINO EYES - Site initialisé avec succès.");
+  function closeLightbox() {
+    if (!lightbox) return;
+
+    lightbox.classList.remove("active");
+    lightbox.setAttribute("aria-hidden", "true");
+
+    if (lightboxImage) {
+      lightboxImage.src = "";
+      lightboxImage.alt = "";
+    }
+  }
+
+  galleryItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      if (!lightbox || !lightboxImage) return;
+
+      const image = item.querySelector("img");
+
+      if (!image) return;
+
+      lightboxImage.src = image.currentSrc || image.src;
+      lightboxImage.alt = image.alt || "Photographie RINO EYES";
+
+      lightbox.classList.add("active");
+      lightbox.setAttribute("aria-hidden", "false");
+    });
+  });
+
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+  }
+
+  if (lightbox) {
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeLightbox();
+    }
+  });
+});
