@@ -6,9 +6,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080808">
 
-  <title>RINO EYES | Photographie professionnelle</title>
+  <title>RINO EYES — Luxury Photography</title>
 
-  <meta name="description" content="RINO EYES, photographe professionnel à Lomé au Togo. Mariages, événements, portraits et photographie commerciale.">
+  <meta name="description" content="RINO EYES, photographe professionnel à Lomé, Togo. Mariages, événements, portraits, mode et photographie commerciale.">
+
+  <meta property="og:title" content="RINO EYES — Chaque instant a une histoire">
+  <meta property="og:description" content="Découvrez l'univers photographique de RINO EYES à Lomé, Togo.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -19,7 +27,9 @@
   <header class="header">
     <a href="#accueil" class="logo">RINO <span>EYES.</span></a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false">
       ☰
     </button>
 
@@ -34,82 +44,200 @@
 
   <main>
 
-    <!-- ACCUEIL -->
+    <!-- HERO -->
     <section class="hero" id="accueil">
+
       <div class="hero-content">
-        <p class="eyebrow">PHOTOGRAPHIE PROFESSIONNELLE · LOMÉ</p>
+        <p class="eyebrow">PHOTOGRAPHY · LOMÉ · TOGO</p>
 
         <h1>
-          Chaque instant a une histoire.<br>
+          Chaque instant a une histoire.
           <span>Nous la rendons éternelle.</span>
         </h1>
 
         <p>
-          Mariages, événements, portraits et moments précieux.
-          L'art de raconter vos histoires en images.
+          Nous capturons les émotions, les histoires
+          et les moments qui méritent de rester gravés.
         </p>
 
         <div class="hero-buttons">
-          <a href="#portfolio" class="btn btn-gold">Découvrir nos photos</a>
-          <a href="#contact" class="btn btn-outline">Nous contacter</a>
+          <a href="#portfolio" class="btn btn-gold">
+            Explorer notre univers
+          </a>
+
+          <a href="#contact" class="btn btn-outline">
+            Réserver une séance
+          </a>
         </div>
       </div>
+
+      <div class="hero-bottom">
+        <span>PHOTOGRAPHIE D'EXCEPTION</span>
+        <span>01 — 05</span>
+      </div>
+
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="section introduction">
+
+      <p class="eyebrow">L'ART DE CAPTURER</p>
+
+      <h2>
+        Plus qu'une photographie,
+        <span>une émotion.</span>
+      </h2>
+
+      <p>
+        Chez RINO EYES, chaque image raconte une histoire.
+        Notre passion est de transformer vos moments précieux
+        en souvenirs que vous pourrez revivre éternellement.
+      </p>
+
     </section>
 
     <!-- PORTFOLIO -->
     <section class="section" id="portfolio">
+
       <div class="section-heading">
-        <p class="eyebrow">NOTRE UNIVERS</p>
-        <h2>Nos réalisations</h2>
-        <p>Des instants uniques, des souvenirs inoubliables.</p>
+        <p class="eyebrow">NOS CRÉATIONS</p>
+
+        <h2>Un regard. Mille histoires.</h2>
+
+        <p>
+          Découvrez notre univers à travers différentes
+          expressions de la photographie.
+        </p>
       </div>
 
+      <!-- FILTRES -->
+      <div class="portfolio-filters">
+
+        <button class="filter-btn active" data-filter="all">
+          Tout
+        </button>
+
+        <button class="filter-btn" data-filter="mariage">
+          Mariages
+        </button>
+
+        <button class="filter-btn" data-filter="evenement">
+          Événements
+        </button>
+
+        <button class="filter-btn" data-filter="portrait">
+          Portraits
+        </button>
+
+        <button class="filter-btn" data-filter="mode">
+          Mode
+        </button>
+
+        <button class="filter-btn" data-filter="commercial">
+          Commercial
+        </button>
+
+      </div>
+
+      <!-- GALERIE -->
       <div class="gallery">
-        <article class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1519741497674-611481863552" alt="Photographie de mariage">
-          <h3>Mariages</h3>
+
+        <article class="gallery-item" data-category="mariage">
+          <img
+            src="https://images.unsplash.com/photo-1519741497674-611481863552"
+            alt="Photographie de mariage"
+            loading="lazy">
+          <div class="gallery-overlay">
+            <span>MARIAGE</span>
+            <h3>Moments éternels</h3>
+          </div>
         </article>
 
-        <article class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30" alt="Photographie événementielle">
-          <h3>Événements</h3>
+        <article class="gallery-item" data-category="evenement">
+          <img
+            src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30"
+            alt="Photographie événementielle"
+            loading="lazy">
+          <div class="gallery-overlay">
+            <span>ÉVÉNEMENT</span>
+            <h3>Instants mémorables</h3>
+          </div>
         </article>
 
-        <article class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb" alt="Portrait artistique">
-          <h3>Portraits</h3>
+        <article class="gallery-item" data-category="portrait">
+          <img
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb"
+            alt="Portrait artistique"
+            loading="lazy">
+          <div class="gallery-overlay">
+            <span>PORTRAIT</span>
+            <h3>Expression</h3>
+          </div>
         </article>
 
-        <article class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b" alt="Photographie de mode">
-          <h3>Mode</h3>
+        <article class="gallery-item" data-category="mode">
+          <img
+            src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b"
+            alt="Photographie de mode"
+            loading="lazy">
+          <div class="gallery-overlay">
+            <span>MODE</span>
+            <h3>Élégance</h3>
+          </div>
         </article>
 
-        <article class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d" alt="Photographie commerciale">
-          <h3>Commercial</h3>
+        <article class="gallery-item" data-category="commercial">
+          <img
+            src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d"
+            alt="Photographie commerciale"
+            loading="lazy">
+          <div class="gallery-overlay">
+            <span>COMMERCIAL</span>
+            <h3>Créativité</h3>
+          </div>
         </article>
 
-        <article class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745" alt="Photographie artistique">
-          <h3>Créativité</h3>
+        <article class="gallery-item" data-category="portrait">
+          <img
+            src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d"
+            alt="Portrait masculin"
+            loading="lazy">
+          <div class="gallery-overlay">
+            <span>PORTRAIT</span>
+            <h3>Personnalité</h3>
+          </div>
         </article>
+
       </div>
-      <p class="notice">Photographies de démonstration à remplacer par les réalisations de RINO EYES.</p>
+
+      <p class="notice">
+        Galerie de démonstration. Les images seront remplacées
+        par les réalisations originales de RINO EYES.
+      </p>
+
+    </section>
+
+    <!-- BANDEAU -->
+    <section class="quote-section">
+      <p>« Les plus beaux souvenirs méritent les plus belles images. »</p>
+      <span>RINO EYES</span>
     </section>
 
     <!-- SERVICES -->
     <section class="section services" id="services">
+
       <div class="section-heading">
-        <p class="eyebrow">NOTRE SAVOIR-FAIRE</p>
-        <h2>Nos services</h2>
+        <p class="eyebrow">CE QUE NOUS FAISONS</p>
+        <h2>Nos expertises</h2>
+        <p>Une vision artistique pour chaque occasion.</p>
       </div>
 
       <div class="service-grid">
+
         <article class="service-card">
           <span>01</span>
           <h3>Mariages</h3>
-          <p>Immortaliser les plus beaux moments de votre union.</p>
+          <p>Vos émotions et vos plus beaux souvenirs immortalisés.</p>
         </article>
 
         <article class="service-card">
@@ -121,60 +249,83 @@
         <article class="service-card">
           <span>03</span>
           <h3>Portraits</h3>
-          <p>Des portraits authentiques qui révèlent votre personnalité.</p>
+          <p>Des portraits uniques qui révèlent votre personnalité.</p>
         </article>
 
         <article class="service-card">
           <span>04</span>
           <h3>Mode</h3>
-          <p>Des images créatives et élégantes.</p>
+          <p>Une photographie créative pour sublimer chaque style.</p>
         </article>
 
         <article class="service-card">
           <span>05</span>
-          <h3>Photographie commerciale</h3>
-          <p>Valorisez vos produits et votre entreprise.</p>
+          <h3>Commercial</h3>
+          <p>Des images professionnelles pour valoriser vos produits.</p>
         </article>
 
         <article class="service-card">
           <span>06</span>
-          <h3>Autres projets</h3>
-          <p>Des prestations photographiques adaptées à vos besoins.</p>
+          <h3>Projets spéciaux</h3>
+          <p>Des prestations adaptées à vos idées et vos ambitions.</p>
         </article>
+
       </div>
+
     </section>
 
     <!-- A PROPOS -->
     <section class="section about" id="apropos">
+
       <div class="about-content">
-        <p class="eyebrow">QUI SOMMES-NOUS ?</p>
-        <h2>Bienvenue chez RINO EYES</h2>
+
+        <p class="eyebrow">NOTRE HISTOIRE</p>
+
+        <h2>L'univers <span>RINO EYES</span></h2>
 
         <p>
           Basé à Lomé, au Togo, RINO EYES est un univers
-          dédié à l'art de la photographie.
+          consacré à l'art de la photographie.
         </p>
 
         <p>
-          Notre ambition est de capturer les émotions,
-          raconter des histoires et transformer vos
-          moments précieux en souvenirs durables.
+          Notre vision est simple : raconter des histoires
+          à travers des images authentiques, capturer les
+          émotions et donner une valeur éternelle aux
+          moments importants de votre vie.
         </p>
 
-        <a href="#contact" class="btn btn-gold">Parlons de votre projet</a>
+        <a href="#contact" class="btn btn-gold">
+          Découvrir nos prestations
+        </a>
+
       </div>
+
     </section>
 
     <!-- CONTACT -->
     <section class="section contact" id="contact">
+
       <div class="section-heading">
-        <p class="eyebrow">CONTACTEZ-NOUS</p>
-        <h2>Créons quelque chose d'unique.</h2>
-        <p>Un événement à immortaliser ? Parlons de votre projet.</p>
+
+        <p class="eyebrow">TRAVAILLONS ENSEMBLE</p>
+
+        <h2>Votre histoire mérite d'être racontée.</h2>
+
+        <p>
+          Un mariage, un événement ou un projet photographique ?
+          Contactez RINO EYES.
+        </p>
+
       </div>
 
       <div class="contact-info">
-        <a href="https://wa.me/22872552606" class="btn btn-gold" target="_blank">
+
+        <a
+          href="https://wa.me/22872552606?text=Bonjour%20RINO%20EYES%2C%20je%20souhaite%20avoir%20des%20informations%20sur%20vos%20prestations."
+          class="btn btn-gold"
+          target="_blank"
+          rel="noopener">
           Réserver sur WhatsApp
         </a>
 
@@ -183,19 +334,39 @@
         </a>
 
         <p>Lomé, Togo</p>
+
       </div>
+
     </section>
 
   </main>
 
   <!-- FOOTER -->
   <footer>
-    <a href="#accueil" class="logo">RINO <span>EYES.</span></a>
+
+    <a href="#accueil" class="logo">
+      RINO <span>EYES.</span>
+    </a>
 
     <p>Chaque instant a une histoire. Nous la rendons éternelle.</p>
 
-    <p>© <span id="year"></span> RINO EYES. Tous droits réservés.</p>
+    <p>Lomé · Togo</p>
+
+    <p>
+      © <span id="year"></span> RINO EYES.
+      Tous droits réservés.
+    </p>
+
   </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">
+      ×
+    </button>
+
+    <img id="lightboxImage" src="" alt="Photographie agrandie">
+  </div>
 
   <script src="script.js"></script>
 
