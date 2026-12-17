@@ -101,3 +101,39 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const bookingForm = document.getElementById("bookingForm");
+
+  if (!bookingForm) return;
+
+  bookingForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const name = document.getElementById("clientName").value.trim();
+    const service = document.getElementById("serviceType").value;
+    const date = document.getElementById("eventDate").value;
+    const location = document.getElementById("eventLocation").value.trim();
+    const phone = document.getElementById("clientPhone").value.trim();
+    const details = document.getElementById("bookingDetails").value.trim();
+
+    const message = `Bonjour RINO EYES !
+
+Je souhaite demander un devis pour une prestation photographique.
+
+Nom : ${name}
+Prestation : ${service}
+Date souhaitée : ${date}
+Lieu : ${location}
+Mon numéro WhatsApp : ${phone}
+Informations supplémentaires : ${details || "Aucune"}
+
+Merci de me contacter pour discuter de ma demande.`;
+
+    const whatsappURL =
+      "https://wa.me/22872552606?text=" +
+      encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+  });
+});
