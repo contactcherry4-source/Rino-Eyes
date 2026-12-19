@@ -746,3 +746,48 @@ footer p {
     grid-template-columns: 1fr;
   }
 }
+/* GALERIE PREMIUM — RESPONSIVE */
+
+.gallery {
+  gap: 24px;
+}
+
+.gallery-item {
+  border: 1px solid rgba(201, 162, 39, 0.18);
+  transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.gallery-item img {
+  filter: brightness(0.9);
+}
+
+.gallery-item:hover img {
+  filter: brightness(1);
+}
+
+@media (max-width: 900px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .gallery-item {
+    height: 280px;
+  }
+}
+
+@media (max-width: 550px) {
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .gallery-item {
+    height: 320px;
+  }
+}
